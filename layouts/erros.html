@@ -1,0 +1,88 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+
+<main class="wrap stack" role="main">
+  <header class="top page-header">
+    <div>
+      <h1>Caderno de erros</h1>
+      <p class="page-subtitle">Questões que você errou, para revisar até dominar.</p>
+    </div>
+    <a href="{{ "/" | relURL }}" class="btn btn-ghost">Voltar ao painel</a>
+  </header>
+
+  <!-- Stats do caderno -->
+  <section class="stats-grid" aria-labelledby="erros-stats-title">
+    <h2 id="erros-stats-title" class="visually-hidden">Estatísticas do caderno</h2>
+    <div class="card stat-card">
+      <p class="stat-label">No caderno</p>
+      <p class="stat-value">{{ .Site.Data.erros.total | default 86 }}</p>
+      <p class="stat-trend">{{ .Site.Data.erros.semana | default "+12 nesta semana" }}</p>
+    </div>
+    <div class="card stat-card">
+      <p class="stat-label">Revisar hoje</p>
+      <p class="stat-value">{{ .Site.Data.erros.revisarHoje | default 9 }}</p>
+      <p class="stat-trend">sugeridas pela repetição espaçada</p>
+    </div>
+    <div class="card stat-card">
+      <p class="stat-label">Dominadas</p>
+      <p class="stat-value">{{ .Site.Data.erros.dominadas | default 23 }}</p>
+      <p class="stat-trend">acertou as últimas 3 vezes</p>
+    </div>
+  </section>
+
+  <!-- Filtros -->
+  <section class="card filtros-card" aria-labelledby="filtros-title">
+    <h2 id="filtros-title" class="visually-hidden">Filtros</h2>
+    <div class="filtro-grupo" role="group" aria-label="Filtrar por matéria">
+      <span class="chip active" data-filtro="materia" data-valor="todas">Todas · {{ .Site.Data.erros.total | default 86 }}</span>
+      {{ range .Site.Data.erros.materias | default (slice (dict "nome" "Constitucional" "qtd" 14) (dict "nome" "Penal" "qtd" 18) (dict "nome" "Civil" "qtd" 22) (dict "nome" "Administrativo" "qtd" 19) (dict "nome" "Tributário" "qtd" 13)) }}
+        <span class="chip" data-filtro="materia" data-valor="{{ lower .nome }}">{{ .nome }} · {{ .qtd }}</span>
+      {{ end }}
+    </div>
+    <div class="filtro-grupo" role="group" aria-label="Filtrar por status">
+      <span class="chip active" data-filtro="status" data-valor="pendentes">Pendentes</span>
+      <span class="chip" data-filtro="status" data-valor="revisao">Em revisão</span>
+      <span class="chip" data-filtro="status" data-valor="dominadas">Dominadas</span>
+    </div>
+  </section>
+
+  <!-- Lista de erros -->
+  <section class="erros-lista" aria-labelledby="lista-title">
+    <h2 id="lista-title" class="visually-hidden">Lista de erros</h2>
+    {{ range .Site.Data.erros.itens | default (slice
+      (dict "assunto" "Competência tributária residual" "materia" "Tributário" "tags" (slice "Competência") "banca" "Banca Exemplo 2024" "status" "errou3" "suaResposta" "B" "gabarito" "C" "ultimoErro" "05/12")
+      (dict "assunto" "Atos administrativos vinculados" "materia" "Administrativo" "tags" (slice "Atos") "banca" "Banca Exemplo 2023" "status" "errou2" "suaResposta" "D" "gabarito" "A" "ultimoErro" "04/12")
+      (dict "assunto" "Responsabilidade civil objetiva" "materia" "Civil" "tags" (slice "Responsabilidade") "banca" "Banca Exemplo 2024" "status" "errou1" "suaResposta" "E" "gabarito" "B" "ultimoErro" "03/12")
+      (dict "assunto" "Nulidades processuais" "materia" "Processo Civil" "tags" (slice "Nulidades") "banca" "Banca Exemplo 2022" "status" "revisao" "suaResposta" "A" "gabarito" "D" "ultimoErro" "30/11")
+      (dict "assunto" "Direitos fundamentais e eficácia horizontal" "materia" "Constitucional" "tags" (slice "Direitos fundamentais") "banca" "Banca Exemplo 2023" "status" "errou2" "suaResposta" "A" "gabarito" "C" "ultimoErro" "28/11")
+    ) }}
+      <article class="erro-item card" data-materia="{{ lower .materia }}" data-status="{{ .status }}">
+        <div class="erro-conteudo">
+          <h3 class="erro-assunto">{{ .assunto }}</h3>
+          <div class="erro-tags">
+            <span class="tag">{{ .materia }}</span>
+            {{ range .tags }}
+              <span class="tag">{{ . }}</span>
+            {{ end }}
+            <span class="tag">{{ .banca }}</span>
+            <span class="tag status-{{ .status }}">{{ index (dict "errou3" "Errou 3 vezes" "errou2" "Errou 2 vezes" "errou1" "Errou 1 vez" "revisao" "Em revisão · 2 acertos" "dominada" "Dominada") .status }}</span>
+          </div>
+          <p class="erro-resposta">Sua resposta: <strong>{{ .suaResposta }}</strong> · Gabarito: <span class="gabarito">{{ .gabarito }}</span></p>
+        </div>
+        <div class="erro-acoes">
+          <span class="erro-data">Último erro: {{ .ultimoErro }}</span>
+          <a href="{{ "questao" | relURL }}" class="btn btn-sm">Revisar</a>
+        </div>
+      </article>
+    {{ end }}
+  </section>
+
+  <p class="data-disclaimer">Dados de exemplo. Configure em <code>data/erros.yaml</code>.</p>
+</main>
+
+{{ partial "footer.html" . }}
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/erros.js" | relURL }}"></script>
+{{ end }}

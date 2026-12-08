@@ -1,0 +1,62 @@
+total: 86
+semana: "+12 nesta semana"
+revisarHoje: 9
+dominadas: 23
+
+materias:
+  - nome: "Constitucional"
+    qtd: 14
+  - nome: "Penal"
+    qtd: 18
+  - nome: "Civil"
+    qtd: 22
+  - nome: "Administrativo"
+    qtd: 19
+  - nome: "Tributário"
+    qtd: 13
+
+itens:
+  - assunto: "Competência tributária residual"
+    materia: "Tributário"
+    tags: ["Competência"]
+    banca: "Banca Exemplo 2024"
+    status: "errou3"
+    suaResposta: "B"
+    gabarito: "C"
+    ultimoErro: "05/12"
+
+  - assunto: "Atos administrativos vinculados"
+    materia: "Administrativo"
+    tags: ["Atos"]
+    banca: "Banca Exemplo 2023"
+    status: "errou2"
+    suaResposta: "D"
+    gabarito: "A"
+    ultimoErro: "04/12"
+
+  - assunto: "Responsabilidade civil objetiva"
+    materia: "Civil"
+    tags: ["Responsabilidade"]
+    banca: "Banca Exemplo 2024"
+    status: "errou1"
+    suaResposta: "E"
+    gabarito: "B"
+    ultimoErro: "03/12"
+
+  - assunto: "Nulidades processuais"
+    materia: "Processo Civil"
+    tags: ["Nulidades"]
+    banca: "Banca Exemplo 2022"
+    status: "revisao"
+    suaResposta: "A"
+    gabarito: "D"
+    ultimoErro: "30/11"
+
+  - assunto: "Direitos fundamentais e eficácia horizontal"
+    materia: "Constitucional"
+    tags: ["Direitos fundamentais"]
+    banca: "Banca Exemplo 2023"
+    status: "errou2"
+    suaResposta: "A"
+    gabarito: "C"
+    ultimoErro: "28/11"

@@ -1,26 +1,63 @@
-# Meus Simulados
+# Simulados - Site de Questões (Hugo)
 
-Site estático, sem build. Funciona direto no Cloudflare Pages.
+Site estático para praticar questões de concursos/certificações, construído com Hugo.
 
 ## Estrutura
 
-- `index.html`: painel com estatísticas
-- `erros.html`: caderno de erros
-- `questao.html`: tela de resolução de questão
-- `css/style.css`: tema escuro
-- `data/`: onde vão as questões e o histórico (ainda vazio)
+```
+├── archetypes/         # Templates para novas questões
+├── content/            # Páginas do site
+│   ├── _index.md       # Página inicial (painel)
+│   ├── questao.md      # Tela de resolução de questão
+│   └── erros.md        # Caderno de erros
+├── data/               # Dados (YAML)
+│   ├── stats.yaml      # Estatísticas do painel
+│   └── erros.yaml      # Itens do caderno de erros
+├── layouts/            # Templates Hugo
+│   ├── _default/
+│   │   └── baseof.html # Layout base
+│   ├── index.html      # Template do painel
+│   ├── questao.html    # Template da questão
+│   ├── erros.html      # Template do caderno de erros
+│   └── partials/       # Partials (header, footer)
+├── static/             # Assets estáticos
+│   ├── css/style.css   # Estilos
+│   └── js/             # JavaScript
+└── hugo.toml           # Configuração do Hugo
+```
 
-## Publicar no Cloudflare Pages via GitHub
+## Desenvolvimento
 
-1. Crie um repositório no GitHub e envie todos estes arquivos para a raiz.
-2. No Cloudflare, vá em Workers & Pages → Create → Pages → Connect to Git e escolha o repositório.
-3. Em "Build settings":
-   - Framework preset: None
-   - Build command: (deixe vazio)
-   - Build output directory: `/`
-4. Salve e faça o deploy. Cada `git push` publica de novo.
+```bash
+# Instalar Hugo (via mise)
+mise use -g hugo@0.170.1
 
-## Próximos passos
+# Servidor de desenvolvimento
+hugo server -D
 
-- Ligar o gabarito e as questões a arquivos em `data/` (JSON ou YAML).
-- Migrar para Hugo, se quiser, usando a mesma estrutura de dados.
+# Build de produção
+hugo --gc --minify
+```
+
+O site será gerado na pasta `public/`.
+
+## Deploy no Cloudflare Pages
+
+1. Conecte o repositório no Cloudflare Pages
+2. Build command: `hugo --gc --minify`
+3. Build output directory: `public`
+4. O `wrangler.toml` já está configurado para isso
+
+## Dados
+
+Edite os arquivos em `data/` para personalizar:
+- `stats.yaml` — estatísticas do painel principal
+- `erros.yaml` — itens do caderno de erros
+
+## Novas questões
+
+```bash
+hugo new content/questoes/minha-questao.md --kind questao
+```
+
+Use o archetype em `archetypes/questao.md` como base.

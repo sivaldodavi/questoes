@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+
+<main class="wrap narrow stack" role="main">
+  <header class="top questao-header">
+    <a href="{{ "/" | relURL }}" class="btn btn-ghost btn-sm">← Sair do simulado</a>
+    <div class="questao-meta">
+      <span class="questao-progress">{{ .Params.numero }} de {{ .Params.total }}</span>
+      <span class="questao-tempo" id="timer">{{ .Params.tempo }}</span>
+    </div>
+  </header>
+
+  <div class="progress-bar-container" role="progressbar" aria-valuenow="{{ .Params.numero }}" aria-valuemin="1" aria-valuemax="{{ .Params.total }}" aria-label="Progresso do simulado">
+    <div class="progress-bar-fill" style="width: {{ div (mul .Params.numero 100) .Params.total }}%"></div>
+  </div>
+
+  <article class="card questao-card stack">
+    <div class="questao-tags">
+      {{ range .Params.tags }}
+        <span class="tag">{{ . }}</span>
+      {{ end }}
+    </div>
+    <h1 class="questao-enunciado">{{ .Content }}</h1>
+
+    <div id="alternativas" role="radiogroup" aria-label="Alternativas" class="alternativas stack">
+      {{ range .Params.alternativas }}
+        <button type="button" class="alt" data-letra="{{ .letra }}" aria-checked="false">
+          <span class="alt-letra">{{ .letra }}</span>
+          <span class="alt-texto">{{ .texto }}</span>
+        </button>
+      {{ end }}
+    </div>
+  </article>
+
+  <section class="card questao-actions" aria-labelledby="actions-title">
+    <h2 id="actions-title" class="visually-hidden">Ações</h2>
+    <p class="shortcuts">Use <kbd>A</kbd> a <kbd>E</kbd> para escolher e <kbd>Enter</kbd> para confirmar.</p>
+    <div class="actions-group">
+      <button type="button" class="btn btn-ghost" id="marcar-revisar">Marcar para revisar</button>
+      <button type="button" class="btn btn-primary" id="confirmar" disabled>Confirmar resposta</button>
+    </div>
+  </section>
+
+  <div id="resultado" class="hidden" aria-live="polite"></div>
+</main>
+
+{{ partial "footer.html" . }}
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/questao.js" | relURL }}"></script>
+{{ end }}

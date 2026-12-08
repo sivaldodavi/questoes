@@ -1,0 +1,136 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+
+<main class="wrap stack" role="main">
+  <!-- Estatísticas principais -->
+  <section class="stats-grid" aria-labelledby="stats-title">
+    <h2 id="stats-title" class="visually-hidden">Estatísticas gerais</h2>
+    <div class="card stat-card">
+      <p class="stat-label">Resolvidas</p>
+      <p class="stat-value">{{ .Site.Data.stats.resolvidas | default 1248 }}</p>
+      <p class="stat-trend">{{ .Site.Data.stats.semana | default "+64 nesta semana" }}</p>
+    </div>
+    <div class="card stat-card">
+      <p class="stat-label">Acerto geral</p>
+      <p class="stat-value">{{ .Site.Data.stats.acertos | default "67%" }}</p>
+      <p class="stat-trend">{{ .Site.Data.stats.media30 | default "média 30 dias: 69%" }}</p>
+    </div>
+    <div class="card stat-card">
+      <p class="stat-label">Sequência</p>
+      <p class="stat-value">{{ .Site.Data.stats.sequencia | default "9" }} <span class="stat-unit">dias</span></p>
+      <p class="stat-trend">{{ .Site.Data.stats.recorde | default "recorde: 21 dias" }}</p>
+    </div>
+    <div class="card stat-card">
+      <p class="stat-label">Tempo médio</p>
+      <p class="stat-value">{{ .Site.Data.stats.tempo | default "2m 40s" }}</p>
+      <p class="stat-trend">{{ .Site.Data.stats.porQuestao | default "por questão" }}</p>
+    </div>
+  </section>
+
+  <!-- Gráficos e resumos -->
+  <section class="charts-grid" aria-labelledby="charts-title">
+    <h2 id="charts-title" class="visually-hidden">Gráficos e resumos</h2>
+
+    <div class="card chart-card">
+      <h3 class="chart-title">Questões por dia · últimas 14 dias</h3>
+      <div class="chart-bar" role="img" aria-label="Questões por dia nas últimas 2 semanas">
+        {{ range .Site.Data.stats.graficoDias | default (slice 30 45 20 60 55 0 70 40 65 50 85 75 90 100) }}
+          <div class="chart-bar-item" style="height: {{ . }}%"></div>
+        {{ end }}
+      </div>
+      <div class="chart-axis"><span>14 dias atrás</span><span>hoje</span></div>
+    </div>
+
+    <div class="card chart-card">
+      <h3 class="chart-title">Respostas</h3>
+      <div class="donut-wrapper">
+        <div class="donut" role="img" aria-label="Acertos 67%, Erros 27%, Em branco 6%" style="--acertos: {{ .Site.Data.stats.pctAcertos | default 67 }}; --erros: {{ .Site.Data.stats.pctErros | default 27 }}; --branco: {{ .Site.Data.stats.pctBranco | default 6 }};">
+          <div class="donut-center"></div>
+        </div>
+        <ul class="legend">
+          <li><span class="legend-dot" style="background: var(--ok)"></span> Acertos · {{ .Site.Data.stats.qtdAcertos | default 836 }}</li>
+          <li><span class="legend-dot" style="background: var(--erro)"></span> Erros · {{ .Site.Data.stats.qtdErros | default 337 }}</li>
+          <li><span class="legend-dot" style="background: var(--muted)"></span> Em branco · {{ .Site.Data.stats.qtdBranco | default 75 }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por matéria e pontos fracos -->
+  <section class="charts-grid" aria-labelledby="materias-title">
+    <h2 id="materias-title" class="visually-hidden">Desempenho por matéria</h2>
+
+    <div class="card chart-card">
+      <h3 class="chart-title">Por matéria</h3>
+      <div class="materias-list">
+        {{ range .Site.Data.stats.materias | default (slice (dict "nome" "Constitucional" "qtd" 210 "pct" 74) (dict "nome" "Penal" "qtd" 240 "pct" 71) (dict "nome" "Civil" "qtd" 310 "pct" 62) (dict "nome" "Administrativo" "qtd" 260 "pct" 55) (dict "nome" "Tributário" "qtd" 228 "pct" 48)) }}
+        <div class="materia-item">
+          <div class="materia-header">
+            <span class="materia-nome">{{ .nome }}</span>
+            <span class="materia-pct">{{ .pct }}%</span>
+          </div>
+          <div class="materia-bar"><div class="materia-fill" style="width: {{ .pct }}%"></div></div>
+          <span class="materia-qtd">{{ .qtd }} q</span>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <h3 class="chart-title">Pontos fracos · assuntos com mais erros</h3>
+      <div class="weak-list">
+        {{ range .Site.Data.stats.pontosFracos | default (slice (dict "assunto" "Competência tributária residual" "erros" 11 "pct" 38) (dict "assunto" "Atos administrativos vinculados" "erros" 9 "pct" 41) (dict "assunto" "Responsabilidade civil objetiva" "erros" 8 "pct" 44) (dict "assunto" "Nulidades processuais" "erros" 7 "pct" 46)) }}
+        <div class="weak-item">
+          <div class="weak-info">
+            <span class="weak-assunto">{{ .assunto }}</span>
+            <span class="weak-stats">{{ .erros }} erros · {{ .pct }}%</span>
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Constância e em andamento -->
+  <section class="charts-grid" aria-labelledby="progresso-title">
+    <h2 id="progresso-title" class="visually-hidden">Progresso e constância</h2>
+
+    <div class="card chart-card">
+      <h3 class="chart-title">Constância · últimas 5 semanas</h3>
+      <div class="heatmap" role="img" aria-label="Dias estudados nas últimas 5 semanas">
+        {{ range .Site.Data.stats.heatmap | default (slice 1 0 1 1 1 0 1 1 0 1 1 1 1 0 1 0 1 1 1 1 0 1 1 1 1 0 1 0 1 1 1 1 1 1 1 1) }}
+          <span class="heat-cell{{ if eq . 1 }} active{{ end }}" aria-hidden="true"></span>
+        {{ end }}
+      </div>
+      <p class="heatmap-legend">Quanto mais clara, mais questões no dia.</p>
+    </div>
+
+    <div class="card chart-card">
+      <h3 class="chart-title">Em andamento</h3>
+      {{ with .Site.Data.stats.emAndamento }}
+      <div class="progress-card">
+        <p class="progress-materia">{{ .materia }} · {{ .topico }}</p>
+        <p class="progress-detalhe">Questão {{ .atual }} de {{ .total }} · {{ .tempo }} restantes · {{ .pct }}% até agora</p>
+        <div class="progress-bar"><div class="progress-fill" style="width: {{ .pct }}%"></div></div>
+        <a href="{{ "questao" | relURL }}" class="btn btn-primary" style="margin-top: 16px; width: 100%;">Continuar</a>
+      </div>
+      {{ else }}
+      <div class="progress-card">
+        <p class="progress-materia">Civil · Obrigações</p>
+        <p class="progress-detalhe">Questão 12 de 20 · 34 min restantes · 62% até agora</p>
+        <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+        <a href="{{ "questao" | relURL }}" class="btn btn-primary" style="margin-top: 16px; width: 100%;">Continuar</a>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <p class="data-disclaimer">Dados de exemplo. Configure em <code>data/stats.yaml</code>.</p>
+</main>
+
+{{ partial "footer.html" . }}
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ "js/main.js" | relURL }}"></script>
+{{ end }}
