@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questão — Meus Simulados</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap narrow stack">
+<header class="top">
+<a href="index.html">← Sair do simulado</a>
+<span class="muted" style="font-size:14px">Questão 12 de 20 · <span style="color:var(--texto)">22:41</span> restantes</span>
+</header>
+
+<div class="bar" role="img" aria-label="11 de 20 respondidas"><div style="width:55%"></div></div>
+
+<section class="card stack" style="gap:16px">
+<div>
+<span class="tag">Civil</span><span class="tag">Obrigações</span><span class="tag">Banca Exemplo 2024</span><span class="tag">Média</span>
+</div>
+<p style="margin:0;font-size:17px">Em contrato de compra e venda com cláusula de arrependimento, assinale a alternativa correta sobre os efeitos do exercício desse direito.</p>
+
+<div id="alternativas" role="radiogroup" aria-label="Alternativas" class="stack" style="gap:10px">
+<button type="button" class="alt" data-letra="A"><span class="letra">A</span><span>O exercício do arrependimento depende de anuência expressa da outra parte.</span></button>
+<button type="button" class="alt" data-letra="B"><span class="letra">B</span><span>Extingue o contrato apenas para o futuro, sem devolução de valores pagos.</span></button>
+<button type="button" class="alt" data-letra="C"><span class="letra">C</span><span>Restitui as partes ao estado anterior, com devolução dos valores pagos.</span></button>
+<button type="button" class="alt" data-letra="D"><span class="letra">D</span><span>Não produz efeitos se já houve início da execução do contrato.</span></button>
+<button type="button" class="alt" data-letra="E"><span class="letra">E</span><span>Transfere a propriedade do bem ao comprador independentemente de pagamento.</span></button>
+</div>
+</section>
+
+<section class="card actions" style="justify-content:space-between;align-items:center">
+<p class="muted" style="margin:0;font-size:14px">Use <span class="kbd">A</span> a <span class="kbd">E</span> para escolher e <span class="kbd">Enter</span> para confirmar.</p>
+<div class="actions">
+<button type="button" class="btn btn-ghost">Marcar para revisar</button>
+<button type="button" id="confirmar" class="btn" disabled style="opacity:.5">Confirmar resposta</button>
+</div>
+</section>
+</div>
+
+<script>
+// Gabarito fica aqui por enquanto. Depois vem de data/ ou do JSON das questões.
+const GABARITO = "C";
+const botoes = [...document.querySelectorAll("#alternativas .alt")];
+const confirmar = document.getElementById("confirmar");
+let escolhida = null;
+
+function escolher(letra) {
+  escolhida = letra;
+  botoes.forEach(b => {
+    b.classList.toggle("sel", b.dataset.letra === letra);
+    b.setAttribute("aria-checked", b.dataset.letra === letra);
+  });
+  confirmar.disabled = false;
+  confirmar.style.opacity = "1";
+}
+
+function responder() {
+  if (!escolhida) return;
+  botoes.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.letra === GABARITO) b.classList.add("certo-x");
+    else if (b.dataset.letra === escolhida) b.classList.add("errado-x");
+  });
+  confirmar.disabled = true;
+  confirmar.style.opacity = ".5";
+  const resultado = document.createElement("section");
+  resultado.className = "card stack";
+  resultado.innerHTML = escolhida === GABARITO
+    ? '<p class="label" style="margin:0">Resultado</p><p style="margin:0"><b style="color:var(--ok)">Você acertou.</b></p>'
+    : '<p class="label" style="margin:0">Resultado</p><p style="margin:0"><b style="color:var(--erro)">Você marcou ' + escolhida + '.</b> <span class="muted">O gabarito é ' + GABARITO + '.</span></p><div class="feedback">Preencha aqui o comentário da questão.</div>';
+  document.querySelector(".wrap").appendChild(resultado);
+}
+
+botoes.forEach(b => b.addEventListener("click", () => escolher(b.dataset.letra)));
+confirmar.addEventListener("click", responder);
+document.addEventListener("keydown", e => {
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k)) escolher(k);
+  if (e.key === "Enter") responder();
+});
+</script>
+</body>
+</html>
